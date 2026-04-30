@@ -1,0 +1,39 @@
+@model IEnumerable<FitnessTrackerApp.Models.ExerciseStatsViewModel>
+
+@{
+    ViewData["Title"] = "Moje statystyki";
+}
+
+<h1>Moje statystyki z ostatnich 4 tygodni</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Nazwa ćwiczenia</th>
+            <th>Ile razy wykonano</th>
+            <th>Łączna liczba powtórzeń</th>
+            <th>Średnie obciążenie [kg]</th>
+            <th>Maks. obciążenie [kg]</th>
+        </tr>
+    </thead>
+    <tbody>
+    @if (!Model.Any())
+    {
+        <tr>
+            <td colspan="5" class="text-center">Brak danych z ostatnich 4 tygodni.</td>
+        </tr>
+    }
+    else
+    {
+        foreach (var item in Model) {
+            <tr>
+                <td>@item.ExerciseName</td>
+                <td>@item.TimesPerformed</td>
+                <td>@item.TotalReps</td>
+                <td>@item.AverageWeight.ToString("F2")</td>
+                <td>@item.MaxWeight.ToString("F2")</td>
+            </tr>
+        }
+    }
+    </tbody>
+</table>
